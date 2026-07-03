@@ -152,16 +152,16 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background p-4 pb-8">
       {/* 顶部标题栏 */}
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-foreground mb-1">注塑换算计算器</h1>
+      <div className="mb-8">
+        <h1 className="text-3xl font-bold text-foreground mb-2">注塑换算计算器</h1>
         <p className="text-sm text-muted-foreground">快速换算重量、数量与时间</p>
       </div>
 
       {/* 基础参数卡片 */}
-      <div className="card-industrial p-4 mb-4">
-        <div className="card-title-with-bar mb-4">
+      <div className="card-industrial p-6 mb-8">
+        <div className="card-title-with-bar mb-6">
           <div className="card-title-bar"></div>
-          <h2 className="text-base font-bold text-foreground">基础参数</h2>
+          <h2 className="text-lg font-bold text-foreground">基础参数</h2>
         </div>
 
         <div className="input-pair mb-4">
@@ -187,7 +187,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="input-pair mb-4">
+        <div className="input-pair mb-6">
           <div className="input-container">
             <label className="input-label">型腔数量(个/模)</label>
             <input
@@ -261,152 +261,136 @@ export default function Home() {
         </div>
       </div>
 
-      {/* 换算计算区域 - 两列布局 */}
-      <div className="mb-4">
-        <h2 className="text-base font-bold text-foreground mb-3">换算计算</h2>
+      {/* 换算计算区域 - 三列布局 */}
+      <div className="mb-8">
+        <h2 className="text-lg font-bold text-foreground mb-4">换算计算</h2>
+        
+        {/* 第一行：3个卡片 */}
+        <div className="grid grid-cols-3 gap-4 mb-4">
+          {/* 重量 → 数量 */}
+          <div className="card-industrial p-4">
+            <div className="card-title-with-bar mb-3">
+              <div className="card-title-bar"></div>
+              <h3 className="text-sm font-semibold text-primary">重量 → 数量</h3>
+            </div>
+            <div className="space-y-2">
+              <input
+                type="number"
+                className="input-field w-full text-sm"
+                placeholder="输入克数"
+                value={weightInput}
+                onChange={(e) => setWeightInput(e.target.value)}
+              />
+              <div className="text-center py-2 px-2 bg-secondary/10 rounded-md">
+                <div className="text-lg font-bold text-secondary">
+                  {weightInput ? calculateWeightToQty(Number(weightInput)).toFixed(0) : '0'}
+                </div>
+                <div className="text-xs text-muted-foreground">个</div>
+              </div>
+            </div>
+          </div>
+
+          {/* 数量 → 重量 */}
+          <div className="card-industrial p-4">
+            <div className="card-title-with-bar mb-3">
+              <div className="card-title-bar"></div>
+              <h3 className="text-sm font-semibold text-primary">数量 → 重量</h3>
+            </div>
+            <div className="space-y-2">
+              <input
+                type="number"
+                className="input-field w-full text-sm"
+                placeholder="输入个数"
+                value={qtyInput}
+                onChange={(e) => setQtyInput(e.target.value)}
+              />
+              <div className="text-center py-2 px-2 bg-secondary/10 rounded-md">
+                <div className="text-lg font-bold text-secondary">
+                  {qtyInput ? calculateQtyToWeight(Number(qtyInput)).toFixed(2) : '0'}
+                </div>
+                <div className="text-xs text-muted-foreground">克</div>
+              </div>
+            </div>
+          </div>
+
+          {/* 克 → 公斤 */}
+          <div className="card-industrial p-4">
+            <div className="card-title-with-bar mb-3">
+              <div className="card-title-bar"></div>
+              <h3 className="text-sm font-semibold text-primary">克 → 公斤</h3>
+            </div>
+            <div className="space-y-2">
+              <input
+                type="number"
+                className="input-field w-full text-sm"
+                placeholder="输入克数"
+                value={gramInput}
+                onChange={(e) => setGramInput(e.target.value)}
+              />
+              <div className="text-center py-2 px-2 bg-secondary/10 rounded-md">
+                <div className="text-lg font-bold text-secondary">
+                  {gramInput ? calculateGramToKg(Number(gramInput)).toFixed(3) : '0'}
+                </div>
+                <div className="text-xs text-muted-foreground">kg</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* 第二行：2个卡片 */}
         <div className="grid grid-cols-2 gap-4">
-          {/* 左列 */}
-          <div>
-            {/* 重量 → 数量 */}
-            <div className="card-industrial p-4 mb-3">
-              <div className="card-title-with-bar mb-3">
-                <div className="card-title-bar"></div>
-                <h3 className="text-sm font-semibold text-primary">重量 → 数量</h3>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="flex-1">
-                  <input
-                    type="number"
-                    className="input-field"
-                    placeholder="输入克数"
-                    value={weightInput}
-                    onChange={(e) => setWeightInput(e.target.value)}
-                  />
-                </div>
-                <span className="text-sm font-semibold text-foreground">克 =</span>
-                <div className="result-display flex-1">
-                  <span className="result-value">
-                    {weightInput ? calculateWeightToQty(Number(weightInput)).toFixed(0) : '0'}
-                  </span>
-                  <span className="result-unit">个</span>
-                </div>
-              </div>
+          {/* 数量 → 时间 */}
+          <div className="card-industrial p-4">
+            <div className="card-title-with-bar mb-3">
+              <div className="card-title-bar"></div>
+              <h3 className="text-sm font-semibold text-primary">数量 → 时间</h3>
             </div>
-
-            {/* 数量 → 时间 */}
-            <div className="card-industrial p-4">
-              <div className="card-title-with-bar mb-3">
-                <div className="card-title-bar"></div>
-                <h3 className="text-sm font-semibold text-primary">数量 → 时间</h3>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="flex-1">
-                  <input
-                    type="number"
-                    className="input-field"
-                    placeholder="输入个数"
-                    value={qtyInput}
-                    onChange={(e) => setQtyInput(e.target.value)}
-                  />
+            <div className="space-y-2">
+              <input
+                type="number"
+                className="input-field w-full text-sm"
+                placeholder="输入个数"
+                value={qtyInput}
+                onChange={(e) => setQtyInput(e.target.value)}
+              />
+              <div className="text-center py-2 px-2 bg-secondary/10 rounded-md">
+                <div className="text-lg font-bold text-secondary">
+                  {qtyInput ? calculateQtyToTime(Number(qtyInput)).toFixed(2) : '0'}
                 </div>
-                <span className="text-sm font-semibold text-foreground">个 =</span>
-                <div className="result-display flex-1">
-                  <span className="result-value">
-                    {qtyInput ? calculateQtyToTime(Number(qtyInput)).toFixed(2) : '0'}
-                  </span>
-                  <span className="result-unit">小时</span>
-                </div>
+                <div className="text-xs text-muted-foreground">小时</div>
               </div>
             </div>
           </div>
 
-          {/* 右列 */}
-          <div>
-            {/* 数量 → 重量 */}
-            <div className="card-industrial p-4 mb-3">
-              <div className="card-title-with-bar mb-3">
-                <div className="card-title-bar"></div>
-                <h3 className="text-sm font-semibold text-primary">数量 → 重量</h3>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="flex-1">
-                  <input
-                    type="number"
-                    className="input-field"
-                    placeholder="输入个数"
-                    value={qtyInput}
-                    onChange={(e) => setQtyInput(e.target.value)}
-                  />
+          {/* 时间 → 数量 */}
+          <div className="card-industrial p-4">
+            <div className="card-title-with-bar mb-3">
+              <div className="card-title-bar"></div>
+              <h3 className="text-sm font-semibold text-primary">时间 → 数量</h3>
+            </div>
+            <div className="space-y-2">
+              <input
+                type="number"
+                className="input-field w-full text-sm"
+                placeholder="输入小时数"
+                value={timeInput}
+                onChange={(e) => setTimeInput(e.target.value)}
+              />
+              <div className="text-center py-2 px-2 bg-secondary/10 rounded-md">
+                <div className="text-lg font-bold text-secondary">
+                  {timeInput ? calculateTimeToQty(Number(timeInput)).toFixed(0) : '0'}
                 </div>
-                <span className="text-sm font-semibold text-foreground">个 =</span>
-                <div className="result-display flex-1">
-                  <span className="result-value">
-                    {qtyInput ? calculateQtyToWeight(Number(qtyInput)).toFixed(2) : '0'}
-                  </span>
-                  <span className="result-unit">克</span>
-                </div>
+                <div className="text-xs text-muted-foreground">个</div>
               </div>
             </div>
-
-            {/* 克 → 公斤 */}
-            <div className="card-industrial p-4">
-              <div className="card-title-with-bar mb-3">
-                <div className="card-title-bar"></div>
-                <h3 className="text-sm font-semibold text-primary">克 → 公斤</h3>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="flex-1">
-                  <input
-                    type="number"
-                    className="input-field"
-                    placeholder="输入克数"
-                    value={gramInput}
-                    onChange={(e) => setGramInput(e.target.value)}
-                  />
-                </div>
-                <span className="text-sm font-semibold text-foreground">克 =</span>
-                <div className="result-display flex-1">
-                  <span className="result-value">
-                    {gramInput ? calculateGramToKg(Number(gramInput)).toFixed(3) : '0'}
-                  </span>
-                  <span className="result-unit">kg</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* 时间 → 数量（单独一行） */}
-      <div className="card-industrial p-4 mb-4">
-        <div className="card-title-with-bar mb-3">
-          <div className="card-title-bar"></div>
-          <h3 className="text-sm font-semibold text-primary">时间 → 数量</h3>
-        </div>
-        <div className="flex items-center gap-2">
-          <div className="flex-1">
-            <input
-              type="number"
-              className="input-field"
-              placeholder="输入小时数"
-              value={timeInput}
-              onChange={(e) => setTimeInput(e.target.value)}
-            />
-          </div>
-          <span className="text-sm font-semibold text-foreground">小时 =</span>
-          <div className="result-display flex-1">
-            <span className="result-value">
-              {timeInput ? calculateTimeToQty(Number(timeInput)).toFixed(0) : '0'}
-            </span>
-            <span className="result-unit">个</span>
           </div>
         </div>
       </div>
 
       {/* 产能汇总卡片 */}
       <div className="capacity-summary">
-        <h3 className="text-sm font-bold text-foreground mb-4">产能汇总</h3>
-        <div className="grid grid-cols-2 gap-4">
+        <h3 className="text-lg font-bold text-foreground mb-6">产能汇总</h3>
+        <div className="grid grid-cols-2 gap-8">
           <div className="capacity-item">
             <div className="capacity-label">每小时产量</div>
             <div className="capacity-value">{hourlyQty.toFixed(0)}</div>

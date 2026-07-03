@@ -105,113 +105,97 @@
     </view>
   </view>
 
-  <!-- 换算计算区域 - 两列布局 -->
+  <!-- 换算计算区域 -->
   <view class="calculation-section">
     <text class="section-title">换算计算</text>
 
-    <view style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
-      <!-- 左列 -->
-      <view>
-        <!-- 重量 → 数量 -->
-        <view class="calculation-card">
-          <view class="calculation-title">
-            <view class="calculation-title-bar"></view>
-            <text class="calculation-title-text">重量 → 数量</text>
-          </view>
-          <view class="calculation-row">
-            <input
-              class="calculation-input"
-              type="number"
-              placeholder="输入克数"
-              bindinput="onWeightInput"
-              value="{{weightInput}}"
-            />
-            <text class="calculation-operator">克 =</text>
-            <view class="calculation-result">
-              <text class="result-value">{{weightToQtyResult}}</text>
-              <text class="result-unit">个</text>
-            </view>
-          </view>
+    <!-- 第一行：3个卡片 -->
+    <view class="calculation-row-3">
+      <!-- 重量 → 数量 -->
+      <view class="calculation-card">
+        <view class="calculation-title">
+          <view class="calculation-title-bar"></view>
+          <text class="calculation-title-text">重量 → 数量</text>
         </view>
-
-        <!-- 数量 → 时间 -->
-        <view class="calculation-card" style="margin-top: 12px;">
-          <view class="calculation-title">
-            <view class="calculation-title-bar"></view>
-            <text class="calculation-title-text">数量 → 时间</text>
-          </view>
-          <view class="calculation-row">
-            <input
-              class="calculation-input"
-              type="number"
-              placeholder="输入个数"
-              bindinput="onQtyInput"
-              value="{{qtyInput}}"
-            />
-            <text class="calculation-operator">个 =</text>
-            <view class="calculation-result">
-              <text class="result-value">{{qtyToTimeResult}}</text>
-              <text class="result-unit">小时</text>
-            </view>
-          </view>
+        <input
+          class="calculation-input"
+          type="number"
+          placeholder="输入克数"
+          bindinput="onWeightInput"
+          value="{{weightInput}}"
+        />
+        <view class="calculation-result">
+          <text class="result-value">{{weightToQtyResult}}</text>
+          <text class="result-unit">个</text>
         </view>
       </view>
 
-      <!-- 右列 -->
-      <view>
-        <!-- 数量 → 重量 -->
-        <view class="calculation-card">
-          <view class="calculation-title">
-            <view class="calculation-title-bar"></view>
-            <text class="calculation-title-text">数量 → 重量</text>
-          </view>
-          <view class="calculation-row">
-            <input
-              class="calculation-input"
-              type="number"
-              placeholder="输入个数"
-              bindinput="onQtyInput"
-              value="{{qtyInput}}"
-            />
-            <text class="calculation-operator">个 =</text>
-            <view class="calculation-result">
-              <text class="result-value">{{qtyToWeightResult}}</text>
-              <text class="result-unit">克</text>
-            </view>
-          </view>
+      <!-- 数量 → 重量 -->
+      <view class="calculation-card">
+        <view class="calculation-title">
+          <view class="calculation-title-bar"></view>
+          <text class="calculation-title-text">数量 → 重量</text>
         </view>
+        <input
+          class="calculation-input"
+          type="number"
+          placeholder="输入个数"
+          bindinput="onQtyInput"
+          value="{{qtyInput}}"
+        />
+        <view class="calculation-result">
+          <text class="result-value">{{qtyToWeightResult}}</text>
+          <text class="result-unit">克</text>
+        </view>
+      </view>
 
-        <!-- 克 → 公斤 -->
-        <view class="calculation-card" style="margin-top: 12px;">
-          <view class="calculation-title">
-            <view class="calculation-title-bar"></view>
-            <text class="calculation-title-text">克 → 公斤</text>
-          </view>
-          <view class="calculation-row">
-            <input
-              class="calculation-input"
-              type="number"
-              placeholder="输入克数"
-              bindinput="onGramInput"
-              value="{{gramInput}}"
-            />
-            <text class="calculation-operator">克 =</text>
-            <view class="calculation-result">
-              <text class="result-value">{{gramToKgResult}}</text>
-              <text class="result-unit">kg</text>
-            </view>
-          </view>
+      <!-- 克 → 公斤 -->
+      <view class="calculation-card">
+        <view class="calculation-title">
+          <view class="calculation-title-bar"></view>
+          <text class="calculation-title-text">克 → 公斤</text>
+        </view>
+        <input
+          class="calculation-input"
+          type="number"
+          placeholder="输入克数"
+          bindinput="onGramInput"
+          value="{{gramInput}}"
+        />
+        <view class="calculation-result">
+          <text class="result-value">{{gramToKgResult}}</text>
+          <text class="result-unit">kg</text>
         </view>
       </view>
     </view>
 
-    <!-- 时间 → 数量（单独一行） -->
-    <view class="calculation-card">
-      <view class="calculation-title">
-        <view class="calculation-title-bar"></view>
-        <text class="calculation-title-text">时间 → 数量</text>
+    <!-- 第二行：2个卡片 -->
+    <view class="calculation-row-2">
+      <!-- 数量 → 时间 -->
+      <view class="calculation-card">
+        <view class="calculation-title">
+          <view class="calculation-title-bar"></view>
+          <text class="calculation-title-text">数量 → 时间</text>
+        </view>
+        <input
+          class="calculation-input"
+          type="number"
+          placeholder="输入个数"
+          bindinput="onQtyInput"
+          value="{{qtyInput}}"
+        />
+        <view class="calculation-result">
+          <text class="result-value">{{qtyToTimeResult}}</text>
+          <text class="result-unit">小时</text>
+        </view>
       </view>
-      <view class="calculation-row">
+
+      <!-- 时间 → 数量 -->
+      <view class="calculation-card">
+        <view class="calculation-title">
+          <view class="calculation-title-bar"></view>
+          <text class="calculation-title-text">时间 → 数量</text>
+        </view>
         <input
           class="calculation-input"
           type="number"
@@ -219,7 +203,6 @@
           bindinput="onTimeInput"
           value="{{timeInput}}"
         />
-        <text class="calculation-operator">小时 =</text>
         <view class="calculation-result">
           <text class="result-value">{{timeToQtyResult}}</text>
           <text class="result-unit">个</text>

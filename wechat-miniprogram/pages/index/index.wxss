@@ -32,7 +32,7 @@
   border: 1px solid #E0E2E7;
   border-radius: 8px;
   padding: 16px;
-  margin-bottom: 16px;
+  margin-bottom: 24px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
@@ -203,13 +203,28 @@
 
 /* 换算计算区域 */
 .calculation-section {
-  margin-bottom: 16px;
+  margin-bottom: 24px;
 }
 
 .section-title {
   font-size: 16px;
   font-weight: 700;
   color: #1a1a1a;
+  margin-bottom: 16px;
+}
+
+/* 换算布局 */
+.calculation-row-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.calculation-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
   margin-bottom: 12px;
 }
 
@@ -219,14 +234,15 @@
   border: 1px solid #E0E2E7;
   border-radius: 8px;
   padding: 12px;
-  margin-bottom: 12px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .calculation-title {
   display: flex;
   align-items: center;
-  margin-bottom: 12px;
   gap: 8px;
 }
 
@@ -238,48 +254,33 @@
 }
 
 .calculation-title-text {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   color: #0066FF;
 }
 
-/* 换算输入行 */
-.calculation-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
+/* 换算输入 */
 .calculation-input {
-  flex: 1;
-  padding: 8px 12px;
+  width: 100%;
+  padding: 8px 10px;
   background-color: #F0F2F5;
   border: 1px solid #E0E2E7;
   border-radius: 6px;
-  font-size: 14px;
+  font-size: 13px;
   color: #1a1a1a;
   font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
   box-sizing: border-box;
 }
 
-.calculation-operator {
-  font-size: 14px;
-  font-weight: 600;
-  color: #1a1a1a;
-  min-width: 30px;
-  text-align: center;
-}
-
 .calculation-result {
-  flex: 1;
   text-align: center;
-  padding: 8px 12px;
+  padding: 10px 8px;
   background-color: rgba(255, 149, 0, 0.1);
   border-radius: 6px;
 }
 
 .result-value {
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
   color: #FF9500;
 }
@@ -294,22 +295,22 @@
 .capacity-summary {
   border: 2px solid #0066FF;
   border-radius: 8px;
-  padding: 16px;
+  padding: 20px;
   background-color: #FFFFFF;
-  margin-top: 16px;
+  margin-top: 24px;
 }
 
 .capacity-title {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
   color: #1a1a1a;
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 
 .capacity-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: 24px;
 }
 
 .capacity-item {
