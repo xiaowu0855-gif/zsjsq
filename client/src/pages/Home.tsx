@@ -23,7 +23,7 @@ export default function Home() {
   const [productWeight, setProductWeight] = useState(0);
   const [cycleTime, setCycleTime] = useState(0);
   const [moldCount, setMoldCount] = useState(0);
-  const [unitPrice, setUnitPrice] = useState(0);
+  const [unitPrice, setUnitPrice] = useState<number | string>('');
 
   // 换算输入值
   const [weightInput, setWeightInput] = useState('');
@@ -58,7 +58,8 @@ export default function Home() {
       setHourlyQty(qtyPerHour);
 
       // 每小时产值 = 每小时产量 * 单价
-      const hourlyVal = qtyPerHour * unitPrice;
+      const priceNum = typeof unitPrice === 'string' ? parseFloat(unitPrice) || 0 : unitPrice;
+      const hourlyVal = qtyPerHour * priceNum;
       setHourlyValue(hourlyVal);
     } else {
       setHourlyQty(0);
@@ -94,6 +95,7 @@ export default function Home() {
     const name = prompt('请输入方案名称：', `方案_${new Date().toLocaleString()}`);
     if (!name) return;
 
+    const priceNum = typeof unitPrice === 'string' ? parseFloat(unitPrice) || 0 : unitPrice;
     const newScheme: Scheme = {
       id: Date.now().toString(),
       name,
@@ -102,7 +104,7 @@ export default function Home() {
         productWeight,
         cycleTime,
         moldCount,
-        unitPrice,
+        unitPrice: priceNum,
       },
     };
 
@@ -134,7 +136,7 @@ export default function Home() {
       setProductWeight(0);
       setCycleTime(0);
       setMoldCount(0);
-      setUnitPrice(0);
+      setUnitPrice('');
       setWeightInput('');
       setQtyInput('');
       setTimeInput('');
@@ -194,10 +196,11 @@ export default function Home() {
             <label className="input-label">产品单价(元/个)</label>
             <input
               type="number"
+              step="0.01"
               className="input-field"
-              placeholder="0"
-              value={unitPrice || ''}
-              onChange={(e) => setUnitPrice(Number(e.target.value) || 0)}
+              placeholder="0.00"
+              value={unitPrice}
+              onChange={(e) => setUnitPrice(e.target.value ? parseFloat(e.target.value) : '')}
             />
           </div>
         </div>
@@ -372,7 +375,7 @@ export default function Home() {
           </div>
           <div className="capacity-item">
             <div className="capacity-label">每小时产值</div>
-            <div className="capacity-value">¥{hourlyValue.toFixed(2)}</div>
+            <div className="capacity-value">¥{typeof hourlyValue === 'number' ? hourlyValue.toFixed(2) : '0.00'}</div>
             <div className="capacity-unit">元</div>
           </div>
         </div>

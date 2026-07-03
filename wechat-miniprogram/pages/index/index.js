@@ -163,8 +163,8 @@ Page({
             qtyInput: '',
             timeInput: '',
             weightToQtyResult: '0',
-            qtyToWeightResult: '0',
-            qtyToTimeResult: '0',
+            qtyToWeightResult: '0.00',
+            qtyToTimeResult: '0.00',
             timeToQtyResult: '0',
             hourlyQty: '0',
             hourlyValue: '0.00'
@@ -216,8 +216,9 @@ Page({
    * 产品单价输入
    */
   onUnitPriceInput(e) {
+    const value = e.detail.value;
     this.setData({
-      unitPrice: Number(e.detail.value) || 0
+      unitPrice: value ? parseFloat(value) : 0
     });
     this.calculateCapacity();
   },
