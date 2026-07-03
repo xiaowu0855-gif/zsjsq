@@ -13,9 +13,9 @@
       <text class="card-title-text">基础参数</text>
     </view>
 
-    <!-- 输入框 -->
-    <view class="input-container-vertical">
-      <view class="input-item">
+    <!-- 第一行输入框 -->
+    <view class="input-pair">
+      <view class="input-container">
         <text class="input-label">产品克重(克/个)</text>
         <input
           class="input-field"
@@ -25,7 +25,7 @@
           value="{{productWeight}}"
         />
       </view>
-      <view class="input-item">
+      <view class="input-container">
         <text class="input-label">生产周期(秒/模)</text>
         <input
           class="input-field"
@@ -35,7 +35,11 @@
           value="{{cycleTime}}"
         />
       </view>
-      <view class="input-item">
+    </view>
+
+    <!-- 第二行输入框 -->
+    <view class="input-pair">
+      <view class="input-container">
         <text class="input-label">型腔数量(个/模)</text>
         <input
           class="input-field"
@@ -45,7 +49,7 @@
           value="{{moldCount}}"
         />
       </view>
-      <view class="input-item">
+      <view class="input-container">
         <text class="input-label">产品单价(元/个)</text>
         <input
           class="input-field"
@@ -60,40 +64,42 @@
 
     <!-- 快速操作按钮 -->
     <view class="quick-actions">
-      <view class="scheme-dropdown-container">
-        <button
-          class="btn btn-outline"
-          bindtap="toggleSchemeDropdown"
-        >
-          方案 ▼
-        </button>
-        <view class="scheme-dropdown" wx:if="{{showSchemeDropdown}}">
-          <view wx:if="{{schemes.length === 0}}" class="empty-state">
-            <text class="empty-state-text">暂无方案</text>
-          </view>
-          <view
-            wx:for="{{schemes}}"
-            wx:key="id"
-            class="scheme-item"
-            bindtap="loadScheme"
-            data-id="{{item.id}}"
+      <view class="quick-actions-left">
+        <view class="scheme-dropdown-container">
+          <button
+            class="btn btn-outline btn-small"
+            bindtap="toggleSchemeDropdown"
           >
-            <text class="scheme-name">{{item.name}}</text>
-            <text
-              class="scheme-delete"
-              bindtap="deleteScheme"
+            方案 ▼
+          </button>
+          <view class="scheme-dropdown" wx:if="{{showSchemeDropdown}}">
+            <view wx:if="{{schemes.length === 0}}" class="empty-state">
+              <text class="empty-state-text">暂无方案</text>
+            </view>
+            <view
+              wx:for="{{schemes}}"
+              wx:key="id"
+              class="scheme-item"
+              bindtap="loadScheme"
               data-id="{{item.id}}"
-              catchtap="true"
             >
-              删除
-            </text>
+              <text class="scheme-name">{{item.name}}</text>
+              <text
+                class="scheme-delete"
+                bindtap="deleteScheme"
+                data-id="{{item.id}}"
+                catchtap="true"
+              >
+                删除
+              </text>
+            </view>
           </view>
         </view>
+        <button class="btn btn-primary btn-small" bindtap="saveScheme">
+          保存
+        </button>
       </view>
-      <button class="btn btn-primary" bindtap="saveScheme">
-        保存方案
-      </button>
-      <button class="btn btn-outline" bindtap="clearAll">
+      <button class="btn btn-outline btn-small" bindtap="clearAll">
         ↻ 一键清空
       </button>
     </view>
@@ -107,18 +113,15 @@
     <view class="calculation-card">
       <view class="calculation-title">
         <view class="calculation-title-bar"></view>
-        <text class="calculation-title-text">数量转重量</text>
+        <text class="calculation-title-text">数量 → 斤/公斤</text>
       </view>
-      <view class="calculation-input-group">
-        <text class="calculation-label">输入个数</text>
-        <input
-          class="calculation-input"
-          type="number"
-          placeholder="输入个数"
-          bindinput="onQtyInput"
-          value="{{qtyInput}}"
-        />
-      </view>
+      <input
+        class="calculation-input"
+        type="number"
+        placeholder="输入个数"
+        bindinput="onQtyInput"
+        value="{{qtyInput}}"
+      />
       <view class="calculation-results">
         <view class="calculation-result-item">
           <text class="result-value">{{qtyToJinResult}}</text>
@@ -135,18 +138,15 @@
     <view class="calculation-card">
       <view class="calculation-title">
         <view class="calculation-title-bar"></view>
-        <text class="calculation-title-text">数量转时间</text>
+        <text class="calculation-title-text">数量 → 时间</text>
       </view>
-      <view class="calculation-input-group">
-        <text class="calculation-label">输入个数</text>
-        <input
-          class="calculation-input"
-          type="number"
-          placeholder="输入个数"
-          bindinput="onQtyInput"
-          value="{{qtyInput}}"
-        />
-      </view>
+      <input
+        class="calculation-input"
+        type="number"
+        placeholder="输入个数"
+        bindinput="onQtyInput"
+        value="{{qtyInput}}"
+      />
       <view class="calculation-result-single">
         <text class="result-value">{{qtyToTimeResult}}</text>
         <text class="result-unit">小时</text>
@@ -157,18 +157,15 @@
     <view class="calculation-card">
       <view class="calculation-title">
         <view class="calculation-title-bar"></view>
-        <text class="calculation-title-text">时间转数量</text>
+        <text class="calculation-title-text">时间 → 数量</text>
       </view>
-      <view class="calculation-input-group">
-        <text class="calculation-label">输入小时数</text>
-        <input
-          class="calculation-input"
-          type="number"
-          placeholder="输入小时数"
-          bindinput="onTimeInput"
-          value="{{timeInput}}"
-        />
-      </view>
+      <input
+        class="calculation-input"
+        type="number"
+        placeholder="输入小时数"
+        bindinput="onTimeInput"
+        value="{{timeInput}}"
+      />
       <view class="calculation-result-single">
         <text class="result-value">{{timeToQtyResult}}</text>
         <text class="result-unit">个</text>
