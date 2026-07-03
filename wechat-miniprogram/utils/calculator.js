@@ -72,6 +72,15 @@ function calculateHourlyValue(hourlyQty, unitPrice) {
 }
 
 /**
+ * 克转公斤
+ * @param {number} gram - 克数
+ * @returns {number} 公斤数
+ */
+function calculateGramToKg(gram) {
+  return gram / 1000;
+}
+
+/**
  * 格式化数字
  * @param {number} num - 数字
  * @param {number} decimals - 小数位数
@@ -87,6 +96,7 @@ module.exports = {
   calculateQtyToWeight,
   calculateQtyToTime,
   calculateTimeToQty,
+  calculateGramToKg,
   calculateHourlyQty,
   calculateHourlyValue,
   formatNumber
