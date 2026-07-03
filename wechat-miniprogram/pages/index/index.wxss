@@ -5,7 +5,7 @@
 .page-container {
   padding: 16px;
   padding-bottom: 32px;
-  background-color: #F5F7FA;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
   min-height: 100vh;
 }
 
@@ -15,31 +15,31 @@
 }
 
 .page-title {
-  font-size: 24px;
+  font-size: 28px;
   font-weight: 700;
-  color: #1a1a1a;
+  color: #0f172a;
   margin-bottom: 4px;
 }
 
 .page-subtitle {
   font-size: 14px;
-  color: #666666;
+  color: #64748b;
 }
 
 /* 基础参数卡片 */
 .params-card {
   background-color: #FFFFFF;
-  border: 1px solid #E0E2E7;
-  border-radius: 8px;
-  padding: 16px;
-  margin-bottom: 24px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
 .card-title {
   display: flex;
   align-items: center;
-  margin-bottom: 16px;
+  margin-bottom: 20px;
   gap: 12px;
 }
 
@@ -53,39 +53,39 @@
 .card-title-text {
   font-size: 16px;
   font-weight: 700;
-  color: #1a1a1a;
+  color: #0f172a;
 }
 
-/* 输入框对 */
-.input-pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+/* 输入框容器 */
+.input-container-vertical {
+  display: flex;
+  flex-direction: column;
   gap: 12px;
   margin-bottom: 16px;
 }
 
-.input-container {
+.input-item {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .input-label {
   font-size: 12px;
   font-weight: 600;
-  color: #666666;
+  color: #64748b;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
 .input-field {
   width: 100%;
-  padding: 8px 12px;
-  background-color: #F0F2F5;
-  border: 1px solid #E0E2E7;
-  border-radius: 6px;
+  padding: 10px 12px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
   font-size: 14px;
-  color: #1a1a1a;
+  color: #0f172a;
   font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
   box-sizing: border-box;
 }
@@ -93,79 +93,26 @@
 /* 快速操作栏 */
 .quick-actions {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
   gap: 8px;
 }
 
-.quick-actions-left {
-  display: flex;
-  gap: 8px;
-  flex: 1;
-}
-
-.quick-actions-right {
-  display: flex;
-  gap: 8px;
-}
-
-/* 按钮 */
-.btn {
-  padding: 8px 16px;
-  border-radius: 6px;
-  font-size: 14px;
-  font-weight: 600;
-  border: none;
-  transition: all 150ms ease-out;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-}
-
-.btn-primary {
-  background-color: #0066FF;
-  color: #FFFFFF;
-}
-
-.btn-primary:active {
-  background-color: #0052CC;
-  transform: scale(0.95);
-}
-
-.btn-outline {
-  background-color: transparent;
-  color: #1a1a1a;
-  border: 1px solid #E0E2E7;
-}
-
-.btn-outline:active {
-  background-color: #E8EAED;
-  transform: scale(0.95);
-}
-
-.btn-small {
-  padding: 6px 12px;
-  font-size: 12px;
-}
-
-/* 方案下拉菜单 */
 .scheme-dropdown-container {
   position: relative;
-  display: inline-block;
+  display: block;
 }
 
 .scheme-dropdown {
   position: absolute;
   top: 100%;
   left: 0;
+  right: 0;
   margin-top: 4px;
   background-color: #FFFFFF;
-  border: 1px solid #E0E2E7;
-  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   z-index: 100;
-  min-width: 200px;
   max-height: 300px;
   overflow-y: auto;
 }
@@ -173,8 +120,8 @@
 .scheme-item {
   padding: 12px;
   font-size: 14px;
-  color: #1a1a1a;
-  border-bottom: 1px solid #E0E2E7;
+  color: #0f172a;
+  border-bottom: 1px solid #e2e8f0;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -185,7 +132,7 @@
 }
 
 .scheme-item:active {
-  background-color: #E8EAED;
+  background-color: #f1f5f9;
 }
 
 .scheme-name {
@@ -196,53 +143,74 @@
 }
 
 .scheme-delete {
-  color: #FF6B6B;
+  color: #ef4444;
   font-size: 12px;
   padding-left: 8px;
 }
 
+/* 按钮 */
+.btn {
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  transition: all 150ms ease-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.btn-primary {
+  background-color: #0066FF;
+  color: #FFFFFF;
+}
+
+.btn-primary:active {
+  background-color: #0052CC;
+  transform: scale(0.98);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+}
+
+.btn-outline:active {
+  background-color: #f1f5f9;
+  transform: scale(0.98);
+}
+
 /* 换算计算区域 */
 .calculation-section {
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .section-title {
   font-size: 16px;
   font-weight: 700;
-  color: #1a1a1a;
+  color: #0f172a;
   margin-bottom: 16px;
-}
-
-/* 换算布局 */
-.calculation-row-3 {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.calculation-row-2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 12px;
 }
 
 /* 换算卡片 */
 .calculation-card {
   background-color: #FFFFFF;
-  border: 1px solid #E0E2E7;
-  border-radius: 8px;
-  padding: 12px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
 .calculation-title {
   display: flex;
   align-items: center;
+  margin-bottom: 12px;
   gap: 8px;
 }
 
@@ -254,56 +222,84 @@
 }
 
 .calculation-title-text {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   color: #0066FF;
 }
 
-/* 换算输入 */
+/* 换算输入组 */
+.calculation-input-group {
+  margin-bottom: 12px;
+}
+
+.calculation-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 6px;
+  display: block;
+}
+
 .calculation-input {
   width: 100%;
-  padding: 8px 10px;
-  background-color: #F0F2F5;
-  border: 1px solid #E0E2E7;
-  border-radius: 6px;
-  font-size: 13px;
-  color: #1a1a1a;
+  padding: 10px 12px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #0f172a;
   font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
   box-sizing: border-box;
 }
 
-.calculation-result {
+/* 换算结果 */
+.calculation-results {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.calculation-result-item {
   text-align: center;
-  padding: 10px 8px;
+  padding: 12px 10px;
   background-color: rgba(255, 149, 0, 0.1);
-  border-radius: 6px;
+  border-radius: 8px;
+}
+
+.calculation-result-single {
+  text-align: center;
+  padding: 12px 10px;
+  background-color: rgba(255, 149, 0, 0.1);
+  border-radius: 8px;
 }
 
 .result-value {
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 700;
   color: #FF9500;
+  display: block;
 }
 
 .result-unit {
   font-size: 12px;
-  color: #666666;
-  margin-left: 4px;
+  color: #64748b;
+  margin-top: 4px;
+  display: block;
 }
 
 /* 产能汇总卡片 */
 .capacity-summary {
   border: 2px solid #0066FF;
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 20px;
   background-color: #FFFFFF;
-  margin-top: 24px;
+  margin-top: 20px;
 }
 
 .capacity-title {
   font-size: 16px;
   font-weight: 700;
-  color: #1a1a1a;
+  color: #0f172a;
   margin-bottom: 20px;
 }
 
@@ -319,7 +315,7 @@
 
 .capacity-label {
   font-size: 12px;
-  color: #666666;
+  color: #64748b;
   font-weight: 600;
 }
 
@@ -332,18 +328,18 @@
 
 .capacity-unit {
   font-size: 12px;
-  color: #666666;
+  color: #64748b;
   margin-top: 4px;
 }
 
 /* 空状态 */
 .empty-state {
   text-align: center;
-  padding: 32px 16px;
-  color: #666666;
+  padding: 20px 16px;
+  color: #94a3b8;
 }
 
 .empty-state-text {
   font-size: 14px;
-  color: #999999;
+  color: #94a3b8;
 }

@@ -14,17 +14,14 @@ Page({
     unitPrice: 0,
 
     // 换算输入值
-    weightInput: '',
     qtyInput: '',
     timeInput: '',
-    gramInput: '',
 
     // 换算结果
-    weightToQtyResult: '0',
-    qtyToWeightResult: '0',
-    qtyToTimeResult: '0',
+    qtyToJinResult: '0.00',
+    qtyToKgResult: '0.000',
+    qtyToTimeResult: '0.00',
     timeToQtyResult: '0',
-    gramToKgResult: '0',
 
     // 产能汇总
     hourlyQty: '0',
@@ -161,15 +158,12 @@ Page({
             cycleTime: 0,
             moldCount: 0,
             unitPrice: 0,
-            weightInput: '',
             qtyInput: '',
             timeInput: '',
-            gramInput: '',
-            weightToQtyResult: '0',
-            qtyToWeightResult: '0.00',
+            qtyToJinResult: '0.00',
+            qtyToKgResult: '0.000',
             qtyToTimeResult: '0.00',
             timeToQtyResult: '0',
-            gramToKgResult: '0',
             hourlyQty: '0',
             hourlyValue: '0.00'
           });
@@ -228,16 +222,6 @@ Page({
   },
 
   /**
-   * 重量输入
-   */
-  onWeightInput(e) {
-    this.setData({
-      weightInput: e.detail.value
-    });
-    this.calculateResults();
-  },
-
-  /**
    * 数量输入
    */
   onQtyInput(e) {
@@ -258,29 +242,19 @@ Page({
   },
 
   /**
-   * 克数输入
-   */
-  onGramInput(e) {
-    this.setData({
-      gramInput: e.detail.value
-    });
-    this.calculateResults();
-  },
-
-  /**
    * 计算所有换算结果
    */
   calculateResults() {
-    const { productWeight, cycleTime, moldCount, weightInput, qtyInput, timeInput, gramInput } = this.data;
+    const { productWeight, cycleTime, moldCount, qtyInput, timeInput } = this.data;
 
-    // 重量 → 数量
-    const weightToQty = weightInput
-      ? calculator.calculateWeightToQty(Number(weightInput), productWeight)
+    // 数量 → 斤
+    const qtyToJin = qtyInput
+      ? calculator.calculateQtyToJin(Number(qtyInput), productWeight)
       : 0;
 
-    // 数量 → 重量
-    const qtyToWeight = qtyInput
-      ? calculator.calculateQtyToWeight(Number(qtyInput), productWeight)
+    // 数量 → 公斤
+    const qtyToKg = qtyInput
+      ? calculator.calculateQtyToKg(Number(qtyInput), productWeight)
       : 0;
 
     // 数量 → 时间
@@ -293,17 +267,11 @@ Page({
       ? calculator.calculateTimeToQty(Number(timeInput), moldCount, cycleTime)
       : 0;
 
-    // 克 → 公斤
-    const gramToKg = gramInput
-      ? calculator.calculateGramToKg(Number(gramInput))
-      : 0;
-
     this.setData({
-      weightToQtyResult: weightToQty.toFixed(0),
-      qtyToWeightResult: qtyToWeight.toFixed(2),
+      qtyToJinResult: qtyToJin.toFixed(2),
+      qtyToKgResult: qtyToKg.toFixed(3),
       qtyToTimeResult: qtyToTime.toFixed(2),
-      timeToQtyResult: timeToQty.toFixed(0),
-      gramToKgResult: gramToKg.toFixed(3)
+      timeToQtyResult: timeToQty.toFixed(0)
     });
   },
 

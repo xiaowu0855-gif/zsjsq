@@ -3,24 +3,27 @@
  */
 
 /**
- * 重量转数量
- * @param {number} weight - 重量（克）
+ * 数量转斤
+ * @param {number} qty - 数量（个）
  * @param {number} productWeight - 产品克重（克/个）
- * @returns {number} 数量（个）
+ * @returns {number} 斤数
  */
-function calculateWeightToQty(weight, productWeight) {
+function calculateQtyToJin(qty, productWeight) {
   if (productWeight <= 0) return 0;
-  return weight / productWeight;
+  // 数量 * 产品克重 / 500 = 斤数
+  return (qty * productWeight) / 500;
 }
 
 /**
- * 数量转重量
+ * 数量转公斤
  * @param {number} qty - 数量（个）
  * @param {number} productWeight - 产品克重（克/个）
- * @returns {number} 重量（克）
+ * @returns {number} 公斤数
  */
-function calculateQtyToWeight(qty, productWeight) {
-  return qty * productWeight;
+function calculateQtyToKg(qty, productWeight) {
+  if (productWeight <= 0) return 0;
+  // 数量 * 产品克重 / 1000 = 公斤数
+  return (qty * productWeight) / 1000;
 }
 
 /**
@@ -72,15 +75,6 @@ function calculateHourlyValue(hourlyQty, unitPrice) {
 }
 
 /**
- * 克转公斤
- * @param {number} gram - 克数
- * @returns {number} 公斤数
- */
-function calculateGramToKg(gram) {
-  return gram / 1000;
-}
-
-/**
  * 格式化数字
  * @param {number} num - 数字
  * @param {number} decimals - 小数位数
@@ -92,11 +86,10 @@ function formatNumber(num, decimals = 2) {
 }
 
 module.exports = {
-  calculateWeightToQty,
-  calculateQtyToWeight,
+  calculateQtyToJin,
+  calculateQtyToKg,
   calculateQtyToTime,
   calculateTimeToQty,
-  calculateGramToKg,
   calculateHourlyQty,
   calculateHourlyValue,
   formatNumber
