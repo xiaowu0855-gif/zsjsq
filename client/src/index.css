@@ -176,12 +176,12 @@
 
   /* 输入框对 */
   .input-pair {
-    @apply grid grid-cols-2 gap-3;
+    @apply grid grid-cols-2 gap-2;
   }
 
   /* 输入框容器 */
   .input-container {
-    @apply flex flex-col gap-2;
+    @apply flex flex-col gap-1;
   }
 
   /* 标签样式 */
@@ -191,7 +191,7 @@
 
   /* 输入框样式 */
   .input-field {
-    @apply w-full px-3 py-2 bg-input border border-border rounded-md text-sm font-mono text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-150;
+    @apply w-full px-3 py-1.5 bg-input border border-border rounded-md text-sm font-mono text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-150;
   }
 
   /* 结果显示 */
@@ -227,7 +227,7 @@
 
   /* 产能汇总卡片 */
   .capacity-summary {
-    @apply border-2 border-primary rounded-lg p-4;
+    @apply border-2 border-primary rounded-lg p-3;
   }
 
   .capacity-item {
