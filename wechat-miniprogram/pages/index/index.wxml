@@ -1,0 +1,216 @@
+<!--注塑换算计算器 - 主页面模板-->
+<view class="page-container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">注塑换算计算器</text>
+    <text class="page-subtitle">快速换算重量、数量与时间</text>
+  </view>
+
+  <!-- 基础参数卡片 -->
+  <view class="params-card">
+    <view class="card-title">
+      <view class="card-title-bar"></view>
+      <text class="card-title-text">基础参数</text>
+    </view>
+
+    <!-- 第一行输入框 -->
+    <view class="input-pair">
+      <view class="input-container">
+        <text class="input-label">产品克重(克/个)</text>
+        <input
+          class="input-field"
+          type="number"
+          placeholder="0"
+          bindinput="onProductWeightInput"
+          value="{{productWeight}}"
+        />
+      </view>
+      <view class="input-container">
+        <text class="input-label">生产周期(秒/模)</text>
+        <input
+          class="input-field"
+          type="number"
+          placeholder="0"
+          bindinput="onCycleTimeInput"
+          value="{{cycleTime}}"
+        />
+      </view>
+    </view>
+
+    <!-- 第二行输入框 -->
+    <view class="input-pair">
+      <view class="input-container">
+        <text class="input-label">型腔数量(个/模)</text>
+        <input
+          class="input-field"
+          type="number"
+          placeholder="0"
+          bindinput="onMoldCountInput"
+          value="{{moldCount}}"
+        />
+      </view>
+      <view class="input-container">
+        <text class="input-label">产品单价(元/个)</text>
+        <input
+          class="input-field"
+          type="number"
+          placeholder="0"
+          bindinput="onUnitPriceInput"
+          value="{{unitPrice}}"
+        />
+      </view>
+    </view>
+
+    <!-- 快速操作按钮 -->
+    <view class="quick-actions">
+      <view class="quick-actions-left">
+        <view class="scheme-dropdown-container">
+          <button
+            class="btn btn-outline btn-small"
+            bindtap="toggleSchemeDropdown"
+          >
+            方案 ▼
+          </button>
+          <view class="scheme-dropdown" wx:if="{{showSchemeDropdown}}">
+            <view wx:if="{{schemes.length === 0}}" class="empty-state">
+              <text class="empty-state-text">暂无方案</text>
+            </view>
+            <view
+              wx:for="{{schemes}}"
+              wx:key="id"
+              class="scheme-item"
+              bindtap="loadScheme"
+              data-id="{{item.id}}"
+            >
+              <text class="scheme-name">{{item.name}}</text>
+              <text
+                class="scheme-delete"
+                bindtap="deleteScheme"
+                data-id="{{item.id}}"
+                catchtap="true"
+              >
+                删除
+              </text>
+            </view>
+          </view>
+        </view>
+        <button class="btn btn-primary btn-small" bindtap="saveScheme">
+          保存
+        </button>
+      </view>
+      <button class="btn btn-outline btn-small" bindtap="clearAll">
+        ↻ 一键清空
+      </button>
+    </view>
+  </view>
+
+  <!-- 换算计算区域 -->
+  <view class="calculation-section">
+    <text class="section-title">换算计算</text>
+
+    <!-- 重量 → 数量 -->
+    <view class="calculation-card">
+      <view class="calculation-title">
+        <view class="calculation-title-bar"></view>
+        <text class="calculation-title-text">重量 → 数量</text>
+      </view>
+      <view class="calculation-row">
+        <input
+          class="calculation-input"
+          type="number"
+          placeholder="输入克数"
+          bindinput="onWeightInput"
+          value="{{weightInput}}"
+        />
+        <text class="calculation-operator">克 =</text>
+        <view class="calculation-result">
+          <text class="result-value">{{weightToQtyResult}}</text>
+          <text class="result-unit">个</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 数量 → 重量 -->
+    <view class="calculation-card">
+      <view class="calculation-title">
+        <view class="calculation-title-bar"></view>
+        <text class="calculation-title-text">数量 → 重量</text>
+      </view>
+      <view class="calculation-row">
+        <input
+          class="calculation-input"
+          type="number"
+          placeholder="输入个数"
+          bindinput="onQtyInput"
+          value="{{qtyInput}}"
+        />
+        <text class="calculation-operator">个 =</text>
+        <view class="calculation-result">
+          <text class="result-value">{{qtyToWeightResult}}</text>
+          <text class="result-unit">克</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 数量 → 时间 -->
+    <view class="calculation-card">
+      <view class="calculation-title">
+        <view class="calculation-title-bar"></view>
+        <text class="calculation-title-text">数量 → 时间</text>
+      </view>
+      <view class="calculation-row">
+        <input
+          class="calculation-input"
+          type="number"
+          placeholder="输入个数"
+          bindinput="onQtyInput"
+          value="{{qtyInput}}"
+        />
+        <text class="calculation-operator">个 =</text>
+        <view class="calculation-result">
+          <text class="result-value">{{qtyToTimeResult}}</text>
+          <text class="result-unit">小时</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 时间 → 数量 -->
+    <view class="calculation-card">
+      <view class="calculation-title">
+        <view class="calculation-title-bar"></view>
+        <text class="calculation-title-text">时间 → 数量</text>
+      </view>
+      <view class="calculation-row">
+        <input
+          class="calculation-input"
+          type="number"
+          placeholder="输入小时数"
+          bindinput="onTimeInput"
+          value="{{timeInput}}"
+        />
+        <text class="calculation-operator">小时 =</text>
+        <view class="calculation-result">
+          <text class="result-value">{{timeToQtyResult}}</text>
+          <text class="result-unit">个</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 产能汇总卡片 -->
+  <view class="capacity-summary">
+    <text class="capacity-title">产能汇总</text>
+    <view class="capacity-grid">
+      <view class="capacity-item">
+        <text class="capacity-label">每小时产量</text>
+        <text class="capacity-value">{{hourlyQty}}</text>
+        <text class="capacity-unit">个</text>
+      </view>
+      <view class="capacity-item">
+        <text class="capacity-label">每小时产值</text>
+        <text class="capacity-value">¥{{hourlyValue}}</text>
+        <text class="capacity-unit">元</text>
+      </view>
+    </view>
+  </view>
+</view>

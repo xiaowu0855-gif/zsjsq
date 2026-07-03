@@ -1,0 +1,348 @@
+/**
+ * 注塑换算计算器 - 主页面样式
+ */
+
+.page-container {
+  padding: 16px;
+  padding-bottom: 32px;
+  background-color: #F5F7FA;
+  min-height: 100vh;
+}
+
+/* 页面标题 */
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 4px;
+}
+
+.page-subtitle {
+  font-size: 14px;
+  color: #666666;
+}
+
+/* 基础参数卡片 */
+.params-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E0E2E7;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+  gap: 12px;
+}
+
+.card-title-bar {
+  width: 4px;
+  height: 24px;
+  background-color: #0066FF;
+  border-radius: 2px;
+}
+
+.card-title-text {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+/* 输入框对 */
+.input-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.input-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #666666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.input-field {
+  width: 100%;
+  padding: 8px 12px;
+  background-color: #F0F2F5;
+  border: 1px solid #E0E2E7;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #1a1a1a;
+  font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+  box-sizing: border-box;
+}
+
+/* 快速操作栏 */
+.quick-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.quick-actions-left {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+}
+
+.quick-actions-right {
+  display: flex;
+  gap: 8px;
+}
+
+/* 按钮 */
+.btn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  transition: all 150ms ease-out;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.btn-primary {
+  background-color: #0066FF;
+  color: #FFFFFF;
+}
+
+.btn-primary:active {
+  background-color: #0052CC;
+  transform: scale(0.95);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: #1a1a1a;
+  border: 1px solid #E0E2E7;
+}
+
+.btn-outline:active {
+  background-color: #E8EAED;
+  transform: scale(0.95);
+}
+
+.btn-small {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+/* 方案下拉菜单 */
+.scheme-dropdown-container {
+  position: relative;
+  display: inline-block;
+}
+
+.scheme-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 4px;
+  background-color: #FFFFFF;
+  border: 1px solid #E0E2E7;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 100;
+  min-width: 200px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.scheme-item {
+  padding: 12px;
+  font-size: 14px;
+  color: #1a1a1a;
+  border-bottom: 1px solid #E0E2E7;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.scheme-item:last-child {
+  border-bottom: none;
+}
+
+.scheme-item:active {
+  background-color: #E8EAED;
+}
+
+.scheme-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scheme-delete {
+  color: #FF6B6B;
+  font-size: 12px;
+  padding-left: 8px;
+}
+
+/* 换算计算区域 */
+.calculation-section {
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 12px;
+}
+
+/* 换算卡片 */
+.calculation-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E0E2E7;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.calculation-title {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+  gap: 8px;
+}
+
+.calculation-title-bar {
+  width: 3px;
+  height: 18px;
+  background-color: #0066FF;
+  border-radius: 2px;
+}
+
+.calculation-title-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0066FF;
+}
+
+/* 换算输入行 */
+.calculation-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.calculation-input {
+  flex: 1;
+  padding: 8px 12px;
+  background-color: #F0F2F5;
+  border: 1px solid #E0E2E7;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #1a1a1a;
+  font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+  box-sizing: border-box;
+}
+
+.calculation-operator {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1a1a;
+  min-width: 30px;
+  text-align: center;
+}
+
+.calculation-result {
+  flex: 1;
+  text-align: center;
+  padding: 8px 12px;
+  background-color: rgba(255, 149, 0, 0.1);
+  border-radius: 6px;
+}
+
+.result-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: #FF9500;
+}
+
+.result-unit {
+  font-size: 12px;
+  color: #666666;
+  margin-left: 4px;
+}
+
+/* 产能汇总卡片 */
+.capacity-summary {
+  border: 2px solid #0066FF;
+  border-radius: 8px;
+  padding: 16px;
+  background-color: #FFFFFF;
+  margin-top: 16px;
+}
+
+.capacity-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 16px;
+}
+
+.capacity-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.capacity-item {
+  text-align: center;
+}
+
+.capacity-label {
+  font-size: 12px;
+  color: #666666;
+  font-weight: 600;
+}
+
+.capacity-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #0066FF;
+  margin-top: 8px;
+}
+
+.capacity-unit {
+  font-size: 12px;
+  color: #666666;
+  margin-top: 4px;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 32px 16px;
+  color: #666666;
+}
+
+.empty-state-text {
+  font-size: 14px;
+  color: #999999;
+}

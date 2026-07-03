@@ -43,32 +43,32 @@
 }
 
 :root {
-  --primary: var(--color-blue-700);
+  --primary: #0066FF;
   --primary-foreground: var(--color-blue-50);
-  --sidebar-primary: var(--color-blue-600);
+  --sidebar-primary: #0066FF;
   --sidebar-primary-foreground: var(--color-blue-50);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
+  --chart-1: #0066FF;
+  --chart-2: #0066FF;
+  --chart-3: #0066FF;
+  --chart-4: #0066FF;
+  --chart-5: #0066FF;
   --radius: 0.65rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.235 0.015 65);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.235 0.015 65);
+  --background: #F5F7FA;
+  --foreground: #1a1a1a;
+  --card: #FFFFFF;
+  --card-foreground: #1a1a1a;
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.235 0.015 65);
-  --secondary: oklch(0.98 0.001 286.375);
-  --secondary-foreground: oklch(0.4 0.015 65);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
+  --secondary: #FF9500;
+  --secondary-foreground: #FFFFFF;
+  --muted: #E8EAED;
+  --muted-foreground: #666666;
   --accent: oklch(0.967 0.001 286.375);
   --accent-foreground: oklch(0.141 0.005 285.823);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.92 0.004 286.32);
-  --input: oklch(0.92 0.004 286.32);
+  --border: #E0E2E7;
+  --input: #F0F2F5;
   --ring: oklch(0.623 0.214 259.815);
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.235 0.015 65);
@@ -158,6 +158,92 @@
   .flex {
     min-height: 0;
     min-width: 0;
+  }
+
+  /* 工业风格卡片 */
+  .card-industrial {
+    @apply bg-card rounded-lg border border-border shadow-sm;
+  }
+
+  /* 蓝色竖条分隔线 */
+  .card-title-with-bar {
+    @apply flex items-center gap-3;
+  }
+
+  .card-title-bar {
+    @apply w-1 h-6 bg-primary rounded-full;
+  }
+
+  /* 输入框对 */
+  .input-pair {
+    @apply grid grid-cols-2 gap-3;
+  }
+
+  /* 输入框容器 */
+  .input-container {
+    @apply flex flex-col gap-2;
+  }
+
+  /* 标签样式 */
+  .input-label {
+    @apply text-xs font-semibold text-muted-foreground uppercase tracking-wide;
+  }
+
+  /* 输入框样式 */
+  .input-field {
+    @apply w-full px-3 py-2 bg-input border border-border rounded-md text-sm font-mono text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-150;
+  }
+
+  /* 结果显示 */
+  .result-display {
+    @apply text-center py-2 px-3 bg-secondary/10 rounded-md;
+  }
+
+  .result-value {
+    @apply text-lg font-bold text-secondary;
+  }
+
+  .result-unit {
+    @apply text-xs text-muted-foreground ml-1;
+  }
+
+  /* 按钮样式 */
+  .btn-primary {
+    @apply px-4 py-2 bg-primary text-white rounded-md font-semibold text-sm hover:bg-blue-700 active:scale-95 transition-all duration-150;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2 bg-secondary text-white rounded-md font-semibold text-sm hover:bg-orange-600 active:scale-95 transition-all duration-150;
+  }
+
+  .btn-outline {
+    @apply px-4 py-2 bg-transparent border border-border text-foreground rounded-md font-semibold text-sm hover:bg-muted active:scale-95 transition-all duration-150;
+  }
+
+  /* 快速操作栏 */
+  .quick-actions {
+    @apply flex gap-2 justify-between items-center;
+  }
+
+  /* 产能汇总卡片 */
+  .capacity-summary {
+    @apply border-2 border-primary rounded-lg p-4;
+  }
+
+  .capacity-item {
+    @apply text-center;
+  }
+
+  .capacity-label {
+    @apply text-xs text-muted-foreground font-semibold;
+  }
+
+  .capacity-value {
+    @apply text-2xl font-bold text-primary mt-2;
+  }
+
+  .capacity-unit {
+    @apply text-xs text-muted-foreground;
   }
 
   @media (min-width: 640px) {

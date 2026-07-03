@@ -1,0 +1,262 @@
+/**
+ * 注塑换算计算器 - 全局样式
+ * 工业风格设计：蓝色主色 #0066FF，橙色辅助 #FF9500
+ */
+
+page {
+  background-color: #F5F7FA;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: #1a1a1a;
+}
+
+/* 全局文本样式 */
+text {
+  color: #1a1a1a;
+}
+
+/* 全局按钮样式 */
+button {
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 150ms ease-out;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* 主按钮 */
+.btn-primary {
+  background-color: #0066FF;
+  color: #FFFFFF;
+}
+
+.btn-primary:active {
+  background-color: #0052CC;
+}
+
+/* 次按钮 */
+.btn-secondary {
+  background-color: #FF9500;
+  color: #FFFFFF;
+}
+
+.btn-secondary:active {
+  background-color: #E68600;
+}
+
+/* 轮廓按钮 */
+.btn-outline {
+  background-color: transparent;
+  color: #1a1a1a;
+  border: 1px solid #E0E2E7;
+}
+
+.btn-outline:active {
+  background-color: #E8EAED;
+}
+
+/* 卡片样式 */
+.card {
+  background-color: #FFFFFF;
+  border: 1px solid #E0E2E7;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* 卡片标题 */
+.card-title {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+  gap: 12px;
+}
+
+.card-title-bar {
+  width: 4px;
+  height: 24px;
+  background-color: #0066FF;
+  border-radius: 2px;
+}
+
+.card-title-text {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+/* 输入框对 */
+.input-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+/* 输入框容器 */
+.input-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 输入标签 */
+.input-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #666666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* 输入框 */
+.input-field {
+  width: 100%;
+  padding: 8px 12px;
+  background-color: #F0F2F5;
+  border: 1px solid #E0E2E7;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #1a1a1a;
+  font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+}
+
+/* 结果显示 */
+.result-display {
+  text-align: center;
+  padding: 8px 12px;
+  background-color: rgba(255, 149, 0, 0.1);
+  border-radius: 6px;
+}
+
+.result-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: #FF9500;
+}
+
+.result-unit {
+  font-size: 12px;
+  color: #666666;
+  margin-left: 4px;
+}
+
+/* 快速操作栏 */
+.quick-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.quick-actions-left {
+  display: flex;
+  gap: 8px;
+}
+
+/* 产能汇总卡片 */
+.capacity-summary {
+  border: 2px solid #0066FF;
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 16px;
+}
+
+.capacity-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 16px;
+}
+
+.capacity-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.capacity-item {
+  text-align: center;
+}
+
+.capacity-label {
+  font-size: 12px;
+  color: #666666;
+  font-weight: 600;
+}
+
+.capacity-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #0066FF;
+  margin-top: 8px;
+}
+
+.capacity-unit {
+  font-size: 12px;
+  color: #666666;
+  margin-top: 4px;
+}
+
+/* 方案下拉菜单 */
+.scheme-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 4px;
+  background-color: #FFFFFF;
+  border: 1px solid #E0E2E7;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  min-width: 200px;
+}
+
+.scheme-item {
+  padding: 12px;
+  font-size: 14px;
+  color: #1a1a1a;
+  border-bottom: 1px solid #E0E2E7;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.scheme-item:last-child {
+  border-bottom: none;
+}
+
+.scheme-item:active {
+  background-color: #E8EAED;
+}
+
+.scheme-delete {
+  color: #FF6B6B;
+  font-size: 12px;
+}
+
+/* 页面容器 */
+.page-container {
+  padding: 16px;
+  padding-bottom: 32px;
+}
+
+/* 标题栏 */
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 4px;
+}
+
+.page-subtitle {
+  font-size: 14px;
+  color: #666666;
+}
