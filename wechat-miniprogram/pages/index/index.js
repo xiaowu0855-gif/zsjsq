@@ -291,5 +291,25 @@ Page({
       hourlyQty: hourlyQty.toFixed(0),
       hourlyValue: hourlyValue.toFixed(2)
     });
+  },
+
+  /**
+   * 分享功能
+   */
+  onShareAppMessage() {
+    return {
+      title: '注塑换算计算器',
+      desc: '快速换算重量、数量与时间，为你的注塑业务提效',
+      path: '/pages/index/index'
+    };
+  },
+
+  /**
+   * 分享到朋友圈
+   */
+  onShareTimeline() {
+    return {
+      title: '注塑换算计算器 - 分享给有需要的人'
+    };
   }
 });

@@ -2,8 +2,13 @@
 <view class="page-container">
   <!-- 页面标题 -->
   <view class="page-header">
-    <text class="page-title">注塑换算计算器</text>
-    <text class="page-subtitle">快速换算重量、数量与时间</text>
+    <view class="header-content">
+      <text class="page-title">注塑换算计算器</text>
+      <text class="page-subtitle">快速换算重量、数量与时间</text>
+    </view>
+    <button class="share-btn" open-type="share" hover-class="share-btn-hover">
+      📤 分享
+    </button>
   </view>
 
   <!-- 基础参数卡片 -->
